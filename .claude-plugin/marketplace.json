@@ -1,0 +1,14 @@
+{
+  "name": "kindoblue",
+  "description": "Skills by kindoblue: typography with Typst.",
+  "owner": {
+    "name": "kindoblue"
+  },
+  "plugins": [
+    {
+      "name": "typst-letter",
+      "source": "./",
+      "description": "Write and typeset formal letters as PDF with Typst: five font themes, three layouts, A4 (DIN window envelope) or US Letter, five languages."
+    }
+  ]
+}

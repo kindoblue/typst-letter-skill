@@ -1,0 +1,14 @@
+# Who writes the letters. letter.py looks for sender.toml beside the letter, in
+# the current folder, then in ~/.config/typst-letter/. This one is fictitious.
+name = "Ambroos Janssen"
+address = ["Van Eeghenlaan 69", "1691 QT Amsterdam", "Nederland"]
+place = "Amsterdam"          # goes before the date
+
+# Optional: leave out what should not appear.
+phone = "+31 (0)22 7394203"
+email = "a.janssen@example.com"
+title = "Software Architect and Developer"   # under the name in the letterhead
+url = "https://www.example.com"
+# company = "Initech"
+# logo = "logo.pdf"            # PDF, SVG or PNG, path relative to this file; sidebar layout
+# signature = "signature.png"  # between the closing and the name

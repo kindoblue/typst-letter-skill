@@ -1,0 +1,75 @@
+{
+  "_": "The fonts the themes need beyond those built into Typst. scripts/letter.py downloads them on first use into ~/.cache/typst-letter/fonts and checks the SHA-256 of every file.",
+  "themes": {
+    "libertinus": [],
+    "garamond": [
+      "eb-garamond",
+      "source-sans"
+    ],
+    "source": [
+      "source-serif",
+      "source-sans"
+    ],
+    "pagella": [
+      "tex-gyre"
+    ],
+    "sans": [
+      "source-sans"
+    ]
+  },
+  "families": {
+    "eb-garamond": {
+      "name": "EB Garamond",
+      "license": "SIL Open Font License 1.1",
+      "base": "https://github.com/octaviopardo/EBGaramond12/raw/106a4a6d377987459ae5e68673a4570f13b957fb/fonts/otf/",
+      "files": {
+        "EBGaramond-Bold.otf": "2832055876314e4932c46809e919a45fd726a53faa6bfae53be9628723bde90f",
+        "EBGaramond-BoldItalic.otf": "c010c63d6924e0dec2fedc1b0cb57e86ae9047bb0e9651ea603b0967d6e3072e",
+        "EBGaramond-Italic.otf": "296feee09f6fa157f913cf3d75460b5e282b3c43dff4ddffbcc5c1a924f4fd14",
+        "EBGaramond-Medium.otf": "e0bd0a740f5d3d5eca3205ca0d927eebb0cb8f8e8a7d35fa5a24b31cf2e2063d",
+        "EBGaramond-Regular.otf": "8d618a6bc6e1f4444e1990c39770a62ccbc29394e57afcc58acd530c16489275",
+        "EBGaramond-SemiBold.otf": "f30a456cfca3351e1f2ef20ec356741d54752c64a1066db34e78afa368d92412"
+      }
+    },
+    "source-serif": {
+      "name": "Source Serif 4",
+      "license": "SIL Open Font License 1.1",
+      "base": "https://github.com/adobe-fonts/source-serif/raw/80d3f8894c09c937bebfa9011247d2e1c79fd6f4/OTF/",
+      "files": {
+        "SourceSerif4-Bold.otf": "f5fb9a7b1611353fdfebcf8b1e46c7d9108470f25999b841816d8b643b1856ff",
+        "SourceSerif4-BoldIt.otf": "ebb5394e1e11e09480619c9bb10f020aded9530833edcbdb735a4702ae6fa09e",
+        "SourceSerif4-It.otf": "f8062257f4693e438a8e317c9fe2b4393f0d4eed84d897edcbfd733c30a1c1a1",
+        "SourceSerif4-Regular.otf": "edf160d0d584deee8a3bb2c3371b2a7624ca63580fbe02c57c1f4c91e84d8787",
+        "SourceSerif4-Semibold.otf": "25e034392847d9965c92f98971b3646436b7ab919ece9118b0c0e5ec94c02efc"
+      }
+    },
+    "source-sans": {
+      "name": "Source Sans 3",
+      "license": "SIL Open Font License 1.1",
+      "base": "https://github.com/adobe-fonts/source-sans/raw/6ff242b93a9b863cbe55a27630e0d2d26bcc11de/OTF/",
+      "files": {
+        "SourceSans3-Bold.otf": "7776ddb9f3eb58683e59f28d558d8896b768c2d0c80799fb3f1c56c54dfd98c9",
+        "SourceSans3-BoldIt.otf": "05e97d9adc01059607e97b167a68afb25680db904db7aba831dc2510f14b6515",
+        "SourceSans3-It.otf": "430b9f0eb1170be0981706d14b6cf87122efba9d86c373bbdf69daf276421462",
+        "SourceSans3-Light.otf": "bbfab2c58d46defe8a194634744660ee15d560dcf3d7a8c7bb509936acc618c7",
+        "SourceSans3-Regular.otf": "08df266400933d3178d081a45f94a08814c3e55b4b7dd2e0ff69cb1329f13ab6",
+        "SourceSans3-Semibold.otf": "36f1cd2c344aa3109e64429bce41a41e4b2b923beb2db19b8dbf9bb56f05a4f9"
+      }
+    },
+    "tex-gyre": {
+      "name": "TeX Gyre Pagella and Heros",
+      "license": "GUST Font License",
+      "base": "https://mirrors.ctan.org/fonts/tex-gyre/opentype/",
+      "files": {
+        "texgyreheros-bold.otf": "b170162835f4efc288886dd4231406dc47e19b614cf4416836635599d44a7d60",
+        "texgyreheros-bolditalic.otf": "166fc6d068d9c9974281555cb3d730365537a9b676ab269bb5163f5a75496505",
+        "texgyreheros-italic.otf": "6473df7fa107b3fb4be38973710afe22b0640c2ac076d5337cf126bed9aa108c",
+        "texgyreheros-regular.otf": "6ae1a09d5a940367b7aaaa91ee8bd8a2c333bfe193e7096e23f931357d62081f",
+        "texgyrepagella-bold.otf": "dd4f9b69f0b24f1fb9be8634abf1fce2009e5c68a30842a3e9f5d6e535900abd",
+        "texgyrepagella-bolditalic.otf": "556fd64655a92bd9f5485ae2c03f7b9cdaf745a27a91d7edb3c3abde997206d2",
+        "texgyrepagella-italic.otf": "069bb27f48eb98a741715227fc6e4b7baf3639c29fc13925f70d1ed8884ac29a",
+        "texgyrepagella-regular.otf": "44e64260716d8f2bbe412baa1ee99b7c995190ac4573177c24def0b9200438c7"
+      }
+    }
+  }
+}
