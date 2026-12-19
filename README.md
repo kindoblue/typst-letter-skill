@@ -17,10 +17,29 @@ it, looks at the result and hands you the PDF.
   marks, or **US Letter**. A `digital` variant for letters that are only sent as
   PDF.
 - **English, Italian, Dutch, German, French**: hyphenation, date, labels.
-- Your name and address are asked once and kept in
-  `~/.config/typst-letter/sender.toml`, with an optional scanned signature.
+- Phone, email, a title under your name, a logo and a scanned signature are
+  optional: what you leave out does not appear, and the default layout adapts.
 
 ## Install
+
+The repository is a plugin marketplace with one plugin, `typst-letter`, which
+holds the skill.
+
+### claude.ai
+
+1. Open **Customize > Plugins**, choose **Add > Add marketplace** and enter
+   `kindoblue/typst-letter-skill`.
+2. Install `typst-letter` from it.
+3. In a chat, ask for a letter: "write a letter to my landlord about…". Give the
+   recipient's address and, the first time, your own.
+
+Code execution and file creation must be on, and the sandbox must reach the
+package managers: the skill installs Typst from PyPI the first time it runs. On
+some plans that access is off until an owner of the organization turns it on.
+The fonts come with the skill, so nothing else is downloaded.
+
+claude.ai does not keep files between conversations, so there the skill asks
+for your name and address again, unless they are in the conversation.
 
 ### Claude Code
 
@@ -29,17 +48,24 @@ it, looks at the result and hands you the PDF.
 /plugin install typst-letter@kindoblue
 ```
 
-Then ask for a letter ("write a letter to my landlord about…"), or call the
-skill with `/typst-letter:typst-letter`.
+Then ask for a letter, or call the skill with `/typst-letter:typst-letter`. Your
+name and address are asked once and kept in `~/.config/typst-letter/sender.toml`.
 
-### claude.ai
+### Updates
 
-Download `typst-letter.zip` from the releases (or make it with
-`scripts/package.sh`) and upload it among your skills; code execution must be on.
-The skill installs Typst from PyPI the first time, so the sandbox needs network
-access to the package managers: that depends on your plan and on your
-organization's settings. Where the sandbox has no network at all (the Claude API
-code execution container, for one) the skill cannot compile.
+On claude.ai a marketplace you added yourself is read again when you select
+**Check for updates**; **Sync automatically** does it for you from then on. In
+Claude Code: `/plugin marketplace update kindoblue`.
+
+### As a single skill
+
+`scripts/package.sh` makes `dist/typst-letter.zip`, the skill alone, to upload
+under **Customize > Skills** on claude.ai instead of adding the marketplace.
+
+### Where it cannot work
+
+Where the sandbox has no network at all, as in the code execution container of
+the Claude API, Typst cannot be installed and the skill cannot compile.
 
 ## Requirements
 
