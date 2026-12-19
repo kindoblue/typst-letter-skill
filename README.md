@@ -5,6 +5,12 @@ A skill for Claude that writes a letter and typesets it as a PDF with
 complaints, notices. You say what the letter is about; Claude writes it, compiles
 it, looks at the result and hands you the PDF.
 
+The template comes from a tutorial on my blog, [Cover Letter with
+Style](https://www.kindoblue.nl/blog/cover-letter-part1/), whose
+[sixth part](https://www.kindoblue.nl/blog/cover-letter-part6/) rebuilds the
+letter in Typst; [this post](https://www.kindoblue.nl/blog/typst-letter-skill/)
+tells how it became a skill.
+
 ![The same letter in every theme and layout](docs/specimen.png)
 
 - **Five font themes**, all with fonts free to use and to embed, bundled with the
