@@ -1,6 +1,6 @@
 {
   "name": "typst-letter",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Write and typeset formal letters as PDF with Typst: five font themes, three layouts, A4 (DIN window envelope) or US Letter, five languages.",
   "author": { "name": "kindoblue", "url": "https://www.kindoblue.nl" },
   "repository": "https://github.com/kindoblue/typst-letter-skill",

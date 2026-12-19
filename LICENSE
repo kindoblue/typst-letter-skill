@@ -20,7 +20,6 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-No font is distributed with this software. The fonts it downloads on request
-(skills/typst-letter/template/fonts.json) are under their own licenses: SIL
-Open Font License 1.1 for EB Garamond, Source Serif and Source Sans; GUST Font
-License for TeX Gyre.
+The fonts in skills/typst-letter/fonts are not covered by this license: each
+folder there holds the license of its fonts (SIL Open Font License 1.1 for
+EB Garamond, Source Serif and Source Sans; GUST Font License for TeX Gyre).

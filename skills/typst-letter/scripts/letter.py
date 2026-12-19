@@ -14,15 +14,11 @@ and layouts.
 Typst is the `typst` Python package if it can be imported, or the `typst`
 command if there is one; with neither, the package is installed in a virtual
 environment of its own (~/.cache/typst-letter), never into the user's Python.
-Only the fonts built into Typst, those of the themes and those in ../fonts are
-used, never the system's, so a letter looks the same on every machine. The
-default theme needs no font beyond Typst's own; the fonts of the others are
-downloaded on first use into ~/.cache/typst-letter/fonts (template/fonts.json
-says from where).
+Only the fonts in ../fonts and those built into Typst are used, never the
+system's, so a letter looks the same on every machine.
 """
 import argparse
 import glob
-import hashlib
 import json
 import os
 import re
@@ -30,14 +26,12 @@ import shutil
 import subprocess
 import sys
 import tempfile
-import urllib.request
 
 SKILL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEMPLATE = os.path.join(SKILL, "template")
 FONTS = os.path.join(SKILL, "fonts")
 EXAMPLES = os.path.join(SKILL, "examples")
 BOOTSTRAPPED = "TYPST_LETTER_BOOTSTRAPPED"
-DEFAULT_THEME = "libertinus"
 
 
 def fail(message):
@@ -88,7 +82,7 @@ class Package:
         self.typst = module
 
     def compile(self, source, output, root, inputs=None, png=False):
-        options = dict(root=root, font_paths=font_paths(), ignore_system_fonts=True, sys_inputs=inputs or {})
+        options = dict(root=root, font_paths=[FONTS], ignore_system_fonts=True, sys_inputs=inputs or {})
         if png:
             options.update(format="png", ppi=110)
         try:
@@ -110,9 +104,7 @@ class Command:
         return result.stdout
 
     def compile(self, source, output, root, inputs=None, png=False):
-        arguments = ["compile", "--root", root, "--ignore-system-fonts"]
-        for path in font_paths():
-            arguments += ["--font-path", path]
+        arguments = ["compile", "--root", root, "--font-path", FONTS, "--ignore-system-fonts"]
         if png:
             arguments += ["--format", "png", "--ppi", "110"]
         for key, value in (inputs or {}).items():
@@ -132,63 +124,6 @@ def engine():
     if shutil.which("typst"):
         return Command()
     bootstrap()
-
-
-# --- the fonts of the themes -------------------------------------------------
-
-def font_cache():
-    return os.path.join(cache_dir(), "fonts")
-
-
-def font_paths():
-    return [FONTS, font_cache()]
-
-
-def fetch(url, target):
-    try:
-        with urllib.request.urlopen(url, timeout=60) as response:
-            data = response.read()
-    except Exception:
-        # some Pythons lack the certificates: curl has its own
-        if not shutil.which("curl"):
-            raise
-        data = subprocess.run(["curl", "-fsSL", "--max-time", "60", url], capture_output=True, check=True).stdout
-    with open(target, "wb") as file:
-        file.write(data)
-
-
-def missing_fonts(theme):
-    """Downloads the fonts of a theme that are not there yet; returns an error, or None."""
-    with open(os.path.join(TEMPLATE, "fonts.json"), encoding="utf-8") as file:
-        fonts = json.load(file)
-    for family in fonts["themes"].get(theme, []):
-        entry = fonts["families"][family]
-        folder = os.path.join(font_cache(), family)
-        for name, digest in entry["files"].items():
-            path = os.path.join(folder, name)
-            if os.path.isfile(path):
-                continue
-            if not os.path.isdir(folder):
-                print("letter.py: downloading %s (%s)" % (entry["name"], entry["license"]), file=sys.stderr)
-                os.makedirs(folder, exist_ok=True)
-            try:
-                fetch(entry["base"] + name, path + ".part")
-            except Exception:
-                return "the fonts of the theme %s (%s) could not be downloaded: no network access to %s?" % (
-                    theme, entry["name"], entry["base"].split("/")[2])
-            with open(path + ".part", "rb") as file:
-                if hashlib.sha256(file.read()).hexdigest() != digest:
-                    os.remove(path + ".part")
-                    return "%s is not the file expected (wrong SHA-256): not used" % (entry["base"] + name)
-            os.replace(path + ".part", path)
-    return None
-
-
-def theme_of(arguments, letter):
-    """The theme a letter will be set in: the one it names, or the option, or the default."""
-    with open(letter, encoding="utf-8") as file:
-        named = re.search(r'\btheme:\s*"([\w-]+)"', re.sub(r"//.*", "", file.read()))
-    return named.group(1) if named else (getattr(arguments, "theme", None) or DEFAULT_THEME)
 
 
 # --- the sender --------------------------------------------------------------
@@ -279,9 +214,6 @@ def build(arguments):
     if not os.path.isfile(letter):
         fail("no such letter: " + letter)
     typst = engine()
-    problem = missing_fonts(theme_of(arguments, letter))
-    if problem:
-        fail(problem + "\nThe theme %s needs no download: use that one, or try again with network access." % DEFAULT_THEME)
     sender = find_sender(arguments.sender, os.path.dirname(os.path.abspath(letter)))
     output = os.path.abspath(arguments.output or os.path.splitext(letter)[0] + ".pdf")
     folder = prepare(letter, sender)
@@ -326,11 +258,6 @@ def specimen(arguments):
     try:
         known_themes, known_layouts = names(typst, folder)
         themes = chosen(arguments.themes, known_themes, "theme")
-        for theme in list(themes):
-            problem = missing_fonts(theme)
-            if problem:
-                print("letter.py: left out: " + problem, file=sys.stderr)
-                themes.remove(theme)
         layouts = chosen(arguments.layouts, known_layouts, "layout")
         os.makedirs(os.path.join(folder, "specimen"))
         source = os.path.join(folder, "letter.typ")

@@ -85,12 +85,10 @@ marks straight (`"`): Typst turns them into the right ones for the language.
 
 ## Choosing the look
 
-- **Themes.** `libertinus`: Libertinus Serif, neutral and bookish, the default;
-  its fonts are built into Typst, so it always works. The others download their
-  fonts the first time they are used (a few seconds, then they are kept):
-  `garamond`, EB Garamond, classical and warm; `source`, Source Serif, sober
-  and modern, good for business; `pagella`, a Palatino, formal and a little
-  wider; `sans`, Source Sans, for a technical or informal tone. Use the default
+- **Themes.** `libertinus`: Libertinus Serif, neutral and bookish, the default.
+  `garamond`: EB Garamond, classical and warm. `source`: Source Serif, sober
+  and modern, good for business. `pagella`: a Palatino, formal and a little
+  wider. `sans`: Source Sans, for a technical or informal tone. Use the default
   unless the user asks for another look or the letter calls for one.
 - **Layouts.** `classic`: name and title large and centred at the top, address
   and contacts at the foot; a personal letterhead, good for cover letters. It
@@ -159,10 +157,7 @@ current folder, in `~/.config/typst-letter/`.
   install Typst: pass that on to the user.
 - "Typst reports: …" quotes the compiler: the error is nearly always in the
   letter file, an unescaped character or an unbalanced bracket.
-- "the fonts of the theme … could not be downloaded": there is no network
-  access to the site named. Compile with the default theme, and tell the user
-  that the other themes need that access once.
-- Only the fonts built into Typst, those of the themes and those in `fonts/`
-  are used, never the system's, on purpose: the letter looks the same
-  everywhere. For another font see `template/themes.typ`: a theme can also be
-  passed to the letter as a dictionary, with the font files added to `fonts/`.
+- Only the fonts in `fonts/` and those built into Typst are used, never the
+  system's, on purpose: the letter looks the same everywhere. For another font
+  see `template/themes.typ`: a theme can also be passed to the letter as a
+  dictionary, with the font files added to `fonts/`.

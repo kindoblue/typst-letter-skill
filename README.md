@@ -7,10 +7,9 @@ it, looks at the result and hands you the PDF.
 
 ![The same letter in every theme and layout](docs/specimen.png)
 
-- **Five font themes**, all with fonts free to use and to embed: Libertinus
-  (the default, built into Typst), EB Garamond, Source Serif, TeX Gyre Pagella
-  (a Palatino), Source Sans. The skill itself is 25 kB: the fonts of the other
-  four themes are downloaded the first time one is used.
+- **Five font themes**, all with fonts free to use and to embed, bundled with the
+  skill: Libertinus (the default), EB Garamond, Source Serif, TeX Gyre Pagella (a
+  Palatino), Source Sans.
 - **Three layouts**: `classic` (a large centred letterhead), `modern` (the
   sender's data beside the recipient's address), `sidebar` (the sender in a
   column on the right).
@@ -39,10 +38,8 @@ Download `typst-letter.zip` from the releases (or make it with
 `scripts/package.sh`) and upload it among your skills; code execution must be on.
 The skill installs Typst from PyPI the first time, so the sandbox needs network
 access to the package managers: that depends on your plan and on your
-organization's settings. The themes other than the default also fetch their
-fonts from GitHub and CTAN, which the sandbox may not allow: the default theme
-needs neither. Where the sandbox has no network at all (the Claude API code
-execution container, for one) the skill cannot compile.
+organization's settings. Where the sandbox has no network at all (the Claude API
+code execution container, for one) the skill cannot compile.
 
 ## Requirements
 
@@ -63,8 +60,7 @@ python3 skills/typst-letter/scripts/letter.py list
 
 ## Licenses
 
-The code and the template are under the MIT license. No font is shipped with the
-skill. Those it downloads keep their own licenses: SIL Open Font License 1.1 for
-EB Garamond, Source Serif 4 and Source Sans 3, GUST Font License for TeX Gyre
-Pagella and Heros; `skills/typst-letter/template/fonts.json` lists where each
-file comes from, pinned to a commit and checked by SHA-256.
+The code and the template are under the MIT license. The fonts keep their own,
+each beside its files in `skills/typst-letter/fonts/`: SIL Open Font License 1.1
+for EB Garamond, Source Serif 4 and Source Sans 3, GUST Font License for TeX
+Gyre Pagella and Heros.
